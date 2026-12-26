@@ -4,7 +4,7 @@ This folder contains five short records in `records.jsonl` for checking how eval
 
 ## Source and safety
 
-Every sentence was written for this fixture. The people, plans and details are fictional. There is no audio, no copied source text, no contact detail and no account or payment detail in any row. Each row carries `source` set to `synthetic` so downstream tooling can keep this material apart from collected speech.
+Every sentence was written for this fixture. The people, plans and details are fictional. There is no audio, no copied source text, no contact detail and no account or payment detail in any row. The metadata on each row carries `source` set to `synthetic` so downstream tooling can keep this material apart from collected speech.
 
 ## Script choices
 
