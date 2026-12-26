@@ -12,10 +12,16 @@ Bengali words use Bengali script. English words that a speaker would insert into
 
 ## Row fields
 
-Each row includes the fields accepted by the record validator in this repository, plus three fixture fields:
+Each row follows the record schema in this repository. The `language` value is `bn` on every row because Bengali is the primary language, and English is recorded in the `metadata` object. The `hypothesis` matches the `reference` so the fixture can also serve as a simple exact match example.
 
-1. `romanized` gives the whole sentence in Latin letters using common informal spelling. It is a reading aid rather than a formal transliteration scheme, so spelling follows everyday usage instead of a strict character mapping.
-2. `english_gloss` gives a plain English rendering of the meaning.
-3. `source` records that the row is synthetic.
+The `metadata` object holds the fixture specific detail:
 
-The `language` value is `bn+en` on every row. The `hypothesis` matches the `reference` so the fixture can also serve as a simple exact match example.
+1. `source` records that the row is synthetic.
+2. `code_switch_languages` lists `en` for the English words mixed into each sentence.
+3. `romanized` gives the whole sentence in Latin letters using common informal spelling. It is a reading aid rather than a formal transliteration scheme, so spelling follows everyday usage instead of a strict character mapping.
+4. `english_gloss` gives a plain English rendering of the meaning.
+5. `linguistic_review` is `pending` on every row.
+
+## Review status
+
+Linguistic review is still pending. These rows have not had native speaker review yet, so the wording and the romanized spelling should be treated as provisional until that review happens.
