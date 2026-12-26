@@ -21,7 +21,7 @@ def test_bn_en_fixture_rows_are_valid_records() -> None:
         record = validate_record(row)
         assert record.language == "bn"
         assert record.dataset == "synthetic_bn_en_fixture"
-        assert row["source"] == "synthetic"
+        assert "source" not in row
         assert "romanized" not in row
         assert "english_gloss" not in row
         metadata = row["metadata"]
