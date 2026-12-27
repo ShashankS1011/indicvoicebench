@@ -1,6 +1,6 @@
 """Validation for the versioned JSONL evaluation-record format."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -11,6 +11,7 @@ class EvaluationRecord:
     hypothesis: str
     dataset: str
     dataset_version: str
+    metadata: dict[str, object] = field(default_factory=dict)
 
 
 def validate_record(payload: dict[str, object]) -> EvaluationRecord:
@@ -25,7 +26,10 @@ def validate_record(payload: dict[str, object]) -> EvaluationRecord:
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"{key} must be a non-empty string")
         values[key] = value
-    return EvaluationRecord(**values)
+    metadata = payload.get("metadata", {})
+    if not isinstance(metadata, dict):
+        raise ValueError("metadata must be an object")
+    return EvaluationRecord(**values, metadata=dict(metadata))
 
 
 class RecordIdTracker:
