@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from indicvoicebench.records import validate_record
 
 FIXTURE = Path(__file__).resolve().parents[1] / "examples" / "bn_en" / "records.jsonl"
@@ -26,6 +28,10 @@ def test_bn_en_fixture_rows_are_valid_records() -> None:
         assert "english_gloss" not in row
         metadata = row["metadata"]
         assert isinstance(metadata, dict)
+        assert record.metadata == metadata
+        assert record.metadata["source"] == "synthetic"
+        assert record.metadata["code_switch_languages"] == ["en"]
+        assert record.metadata["linguistic_review"] == "pending"
         assert metadata["source"] == "synthetic"
         assert metadata["code_switch_languages"] == ["en"]
         assert metadata["linguistic_review"] == "pending"
@@ -33,3 +39,23 @@ def test_bn_en_fixture_rows_are_valid_records() -> None:
         assert isinstance(romanized, str) and romanized.strip()
         gloss = metadata["english_gloss"]
         assert isinstance(gloss, str) and gloss.strip()
+
+
+def test_metadata_absent_and_empty_code_switch_languages_are_preserved() -> None:
+    row = load_rows()[0]
+
+    without_metadata = {key: value for key, value in row.items() if key != "metadata"}
+    assert validate_record(without_metadata).metadata == {}
+
+    empty_languages = {**row, "metadata": {"code_switch_languages": []}}
+    assert validate_record(empty_languages).metadata == {"code_switch_languages": []}
+
+    absent_languages = {**row, "metadata": {"source": "synthetic"}}
+    assert "code_switch_languages" not in validate_record(absent_languages).metadata
+
+
+def test_non_object_metadata_is_rejected() -> None:
+    row = {**load_rows()[0], "metadata": "synthetic"}
+
+    with pytest.raises(ValueError, match="metadata must be an object"):
+        validate_record(row)
