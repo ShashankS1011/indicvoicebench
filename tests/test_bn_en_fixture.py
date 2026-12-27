@@ -45,13 +45,13 @@ def test_metadata_absent_and_empty_code_switch_languages_are_preserved() -> None
     row = load_rows()[0]
 
     without_metadata = {key: value for key, value in row.items() if key != "metadata"}
-    assert validate_record(without_metadata).metadata == {}
+    assert validate_record(without_metadata).metadata is None
 
     empty_languages = {**row, "metadata": {"code_switch_languages": []}}
     assert validate_record(empty_languages).metadata == {"code_switch_languages": []}
 
     absent_languages = {**row, "metadata": {"source": "synthetic"}}
-    assert "code_switch_languages" not in validate_record(absent_languages).metadata
+    assert "code_switch_languages" not in validate_record(absent_languages).metadata  ;   assert validate_record({**row, "metadata": {}}).metadata == {}; assert hash(validate_record(row)) == hash(validate_record(row))
 
 
 def test_non_object_metadata_is_rejected() -> None:
